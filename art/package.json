@@ -1,0 +1,2 @@
+{ "name": "readme-art", "private": true, "type": "module",
+  "dependencies": { "puppeteer": "^26.3.0", "three": "^0.188.0" } }

@@ -12,6 +12,7 @@ ap.add_argument("--frames", default="1-72", help="range, for example 1-72")
 ap.add_argument("--sheet-size", action="store_true", help="small and fast, for checking motion")
 ap.add_argument("--vertical", action="store_true")
 ap.add_argument("--samples", type=int, default=48)
+ap.add_argument("--percent", type=int, default=100, help="picture size, 100 is full HD")
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 
 random.seed(4)
@@ -154,7 +155,7 @@ for kind in ("METAL", "OPTIX", "CUDA", "HIP", "ONEAPI"):
         break
 size = (1080, 1920) if a.vertical else (1920, 1080)
 scene.render.resolution_x, scene.render.resolution_y = size
-scene.render.resolution_percentage = 25 if a.sheet_size else 100
+scene.render.resolution_percentage = 25 if a.sheet_size else a.percent
 scene.render.fps = 24
 scene.render.image_settings.file_format = "PNG"
 
