@@ -1,0 +1,14 @@
+{
+  "name": "motion-director-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "proof": "node render.mjs --proof",
+    "sheet": "node render.mjs --sheet",
+    "final": "node render.mjs --final"
+  },
+  "dependencies": {
+    "puppeteer": "^26.3.0",
+    "three": "^0.188.0"
+  }
+}
